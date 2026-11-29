@@ -89,7 +89,7 @@ if err != nil {
 	// handle load error
 }
 
-entry, ok := doc.GetByID("urn:air:acme-corp.com:mcp:weather")
+entry, ok := doc.GetByID("urn:air:acme-corp.com:weather:mcp")
 mcpServers := doc.GetByType(catalog.MediaTypeMCPServerCard)
 hits := doc.Search("weather")
 matched, err := doc.SearchByRegex(`^urn:air:acme-corp\.com:`)
@@ -100,7 +100,7 @@ The same methods work on any parsed document:
 ```go
 doc, _ := catalog.ParseFile("ai-catalog.json")
 
-entry, ok := doc.GetByID("urn:air:acme-corp.com:mcp:weather")
+entry, ok := doc.GetByID("urn:air:acme-corp.com:weather:mcp")
 agents := doc.GetByType(catalog.MediaTypeA2AAgentCard)
 byTag := doc.GetByTag("finance")
 byPublisher := doc.GetByPublisher("did:web:acme-corp.com")
@@ -111,20 +111,20 @@ byPublisher := doc.GetByPublisher("did:web:acme-corp.com")
 Entries may share an `identifier` and differ by `version`:
 
 ```go
-all := doc.Versions("urn:air:acme.com:agent:finance")             // every version
-v2, ok := doc.GetByIDAndVersion("urn:air:acme.com:agent:finance", "2.0.0")
-latest, ok := doc.GetLatest("urn:air:acme.com:agent:finance")      // semver, then updatedAt
+all := doc.Versions("urn:air:acme.com:finance:agent")             // every version
+v2, ok := doc.GetByIDAndVersion("urn:air:acme.com:finance:agent", "2.0.0")
+latest, ok := doc.GetLatest("urn:air:acme.com:finance:agent")      // semver, then updatedAt
 ```
 
 `GetLatest` prefers entries with a valid semantic version, compared by semver and then `updatedAt`. Without one it uses the newest `updatedAt`.
 
 ### Resolve a display name
 
-Returns the entry's `displayName`, or else the last segment of its identifier.
+Returns the entry's `displayName`, or else a name derived from its identifier: the whole `{name}` of a `urn:air` identifier, otherwise the segment after the final `:` or `/`.
 
 ```go
 name := entry.ResolveDisplayName()
-// "urn:air:acme-corp.com:mcp:weather" -> "weather"
+// "urn:air:acme-corp.com:weather:mcp" -> "weather"
 ```
 
 ### Validate and detect conformance level

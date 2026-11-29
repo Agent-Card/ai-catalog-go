@@ -252,6 +252,7 @@ func TestValidate_NestingDepth(t *testing.T) {
 
 func TestValidate_SpecVersion(t *testing.T) {
 	tests := map[string]bool{
+		"0.9":      true,
 		"1.0":      true,
 		"1.7":      true,
 		"":         false,
