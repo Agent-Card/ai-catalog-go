@@ -395,7 +395,7 @@ func (v *validator) validateSpecVersion(specVersion, path string) {
 	parts := strings.Split(specVersion, ".")
 	if len(parts) != specVersionParts {
 		v.addError(CodeSpecVersion, path, fmt.Sprintf(
-			"specVersion must be in Major.Minor format (e.g., '1.0'), found %q", specVersion))
+			"specVersion must be in Major.Minor format (e.g., '0.9'), found %q", specVersion))
 
 		return
 	}

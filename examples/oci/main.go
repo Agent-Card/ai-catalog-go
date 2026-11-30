@@ -165,11 +165,11 @@ func writeJSON(path string, v any) error {
 // sampleCatalog builds a small catalog to package.
 func sampleCatalog() *catalog.AICatalog {
 	return &catalog.AICatalog{
-		SpecVersion: "1.0",
+		SpecVersion: "0.9",
 		Host:        &catalog.HostInfo{Identifier: "did:web:acme-corp.com"},
 		Entries: []catalog.CatalogEntry{
 			{
-				Identifier:  "urn:air:acme-corp.com:mcp:weather",
+				Identifier:  "urn:air:acme-corp.com:weather:mcp",
 				DisplayName: "Weather",
 				Type:        catalog.MediaTypeMCPServerCard,
 				URL:         "https://acme-corp.com/mcp/weather",
