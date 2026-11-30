@@ -13,16 +13,40 @@ import (
 
 const acme = "acme.com"
 
+func TestName(t *testing.T) {
+	tests := []struct {
+		identifier string
+		want       string
+		ok         bool
+	}{
+		{"urn:air:acme.com:code-review", "code-review", true},
+		{"urn:air:acme.com:code-review:skill", "code-review", true},
+		{"urn:air:acme.com:engineering/code-review:skill", "engineering/code-review", true},
+		{"urn:air:acme.com:engineering.code-review:skill", "engineering.code-review", true},
+		{"urn:air:acme.com", "", false},
+		{"urn:air:acme.com:", "", false},
+		{"URN:AIR:acme.com:code-review", "", false},
+		{"urn:example:agent", "", false},
+	}
+
+	for _, tc := range tests {
+		got, ok := identity.Name(tc.identifier)
+		if got != tc.want || ok != tc.ok {
+			t.Errorf("Name(%q) = %q, %v; want %q, %v", tc.identifier, got, ok, tc.want, tc.ok)
+		}
+	}
+}
+
 func TestPublisher(t *testing.T) {
 	tests := []struct {
 		identifier string
 		want       string
 		ok         bool
 	}{
-		{"urn:air:acme.com:agent:finance", acme, true},
+		{"urn:air:acme.com:finance:agent", acme, true},
 		{"urn:air:acme.com", acme, true},
-		{"urn:air::agent:finance", "", false},
-		{"URN:AIR:acme.com:agent:finance", "", false},
+		{"urn:air::finance:agent", "", false},
+		{"URN:AIR:acme.com:finance:agent", "", false},
 		{"urn:example:agent", "", false},
 	}
 

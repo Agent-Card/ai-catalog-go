@@ -112,7 +112,7 @@ func TestSerialize_RoundTrips(t *testing.T) {
 }
 
 func TestSerialize_EmptyEntriesIsAnArray(t *testing.T) {
-	out, err := (&AICatalog{SpecVersion: "1.0"}).ToJSON()
+	out, err := (&AICatalog{SpecVersion: "0.9"}).ToJSON()
 	if err != nil {
 		t.Fatalf("ToJSON error: %v", err)
 	}
@@ -210,8 +210,12 @@ func TestResolveDisplayName(t *testing.T) {
 		entry CatalogEntry
 		want  string
 	}{
-		{CatalogEntry{DisplayName: "Weather", Identifier: "urn:air:example.com:mcp:weather"}, "Weather"},
-		{CatalogEntry{Identifier: "urn:air:example.com:mcp:weather"}, "weather"},
+		{CatalogEntry{DisplayName: "Weather", Identifier: "urn:air:example.com:weather:mcp"}, "Weather"},
+		{CatalogEntry{Identifier: "urn:air:example.com:weather:mcp"}, "weather"},
+		{CatalogEntry{Identifier: "urn:air:acme.com:code-review"}, "code-review"},
+		{CatalogEntry{Identifier: "urn:air:acme.com:engineering/code-review:skill"}, "engineering/code-review"},
+		{CatalogEntry{Identifier: "urn:air:acme.com:engineering.code-review:skill"}, "engineering.code-review"},
+		{CatalogEntry{Identifier: "urn:air:acme.com"}, "acme.com"},
 		{CatalogEntry{Identifier: "https://example.com/agents/research"}, "research"},
 	}
 
