@@ -7,6 +7,8 @@ package catalog
 import (
 	"encoding/json"
 	"strings"
+
+	"github.com/Agent-Card/ai-catalog-go/internal/identity"
 )
 
 // CatalogEntry describes one AI artifact, referenced by URL or embedded as Data.
@@ -50,11 +52,16 @@ func (e *CatalogEntry) IsNestedCatalog() bool {
 	return e.Type == MediaTypeCatalog
 }
 
-// ResolveDisplayName returns DisplayName, or else the last segment of
-// Identifier (after the final ':' or '/').
+// ResolveDisplayName returns DisplayName, or else a name derived from
+// Identifier: the whole {name} of a urn:air identifier, or the segment after
+// the final ':' or '/' of any other identifier.
 func (e *CatalogEntry) ResolveDisplayName() string {
 	if e.DisplayName != "" {
 		return e.DisplayName
+	}
+
+	if name, ok := identity.Name(e.Identifier); ok {
+		return name
 	}
 
 	if i := strings.LastIndexAny(e.Identifier, ":/"); i >= 0 {
