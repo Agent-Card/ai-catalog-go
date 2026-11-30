@@ -16,7 +16,7 @@ import (
 )
 
 const (
-	catalogJSON = `{"specVersion": "1.0", "entries": []}`
+	catalogJSON = `{"specVersion": "0.9", "entries": []}`
 	exampleHost = "example.com"
 	exampleRoot = "https://example.com/"
 )
@@ -95,7 +95,7 @@ func TestDiscoverUsesAURLThatIsACatalog(t *testing.T) {
 		t.Errorf("got %s via %s", result.URL, result.Method)
 	}
 
-	if string(result.Raw) != catalogJSON || result.Catalog.SpecVersion != "1.0" {
+	if string(result.Raw) != catalogJSON || result.Catalog.SpecVersion != "0.9" {
 		t.Errorf("raw %q, spec version %q", result.Raw, result.Catalog.SpecVersion)
 	}
 

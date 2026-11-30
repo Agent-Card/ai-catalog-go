@@ -20,7 +20,7 @@ import (
 
 const (
 	identifierKey = "identifier"
-	artifactID    = "urn:air:acme.com:agent:billing"
+	artifactID    = "urn:air:acme.com:billing:agent"
 	artifactType  = "application/a2a-agent-card+json"
 	artifactURL   = "https://acme.com/billing.json"
 	didURL        = "https://acme.com/.well-known/did.json"
@@ -141,7 +141,7 @@ func (s site) Fetch(_ context.Context, url string) ([]byte, error) {
 
 func catalogOf(manifests ...object) object {
 	return object{
-		"specVersion": "1.0",
+		"specVersion": "0.9",
 		"host":        object{"displayName": "Acme"},
 		"entries": []object{{
 			"identifier":     artifactID,
