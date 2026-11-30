@@ -21,7 +21,7 @@ const (
 var domain = regexp.MustCompile(`^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)*$`)
 
 // Publisher returns the {publisher} component of a
-// urn:air:{publisher}:{namespace}:{name} identifier.
+// urn:air:{publisher}:{name}[:{kind}] identifier.
 func Publisher(identifier string) (string, bool) {
 	rest, ok := strings.CutPrefix(identifier, urnAIRPrefix)
 	if !ok {
@@ -31,6 +31,24 @@ func Publisher(identifier string) (string, bool) {
 	publisher, _, _ := strings.Cut(rest, ":")
 
 	return publisher, publisher != ""
+}
+
+// Name returns the {name} component of a urn:air:{publisher}:{name}[:{kind}]
+// identifier, verbatim.
+func Name(identifier string) (string, bool) {
+	rest, ok := strings.CutPrefix(identifier, urnAIRPrefix)
+	if !ok {
+		return "", false
+	}
+
+	_, afterPublisher, ok := strings.Cut(rest, ":")
+	if !ok {
+		return "", false
+	}
+
+	name, _, _ := strings.Cut(afterPublisher, ":")
+
+	return name, name != ""
 }
 
 // DNS length limits: 253 characters per name, 63 per label.
