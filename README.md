@@ -9,7 +9,7 @@ SPDX-License-Identifier: Apache-2.0
 
 A Go toolkit for consuming and validating [AI Catalog](https://ai-catalog.io/) documents, the JSON format for making AI artifacts (MCP servers, A2A agents, datasets, model cards, nested catalogs, …) discoverable.
 
-It implements the [AI Catalog specification](https://ai-catalog.io/spec/).
+It implements the [AI Catalog specification](https://ai-catalog.io/spec/). See [COMPATIBILITY.md](./COMPATIBILITY.md) for which SDK release targets which spec version.
 
 ## Scope
 
