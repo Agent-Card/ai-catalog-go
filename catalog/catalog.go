@@ -16,9 +16,6 @@ import (
 	"strings"
 )
 
-// SpecVersion is the spec version this SDK targets; see COMPATIBILITY.md.
-const SpecVersion = "0.9"
-
 // WellKnownPath is the well-known URI path of an AI Catalog.
 const WellKnownPath = "/.well-known/ai-catalog.json"
 
